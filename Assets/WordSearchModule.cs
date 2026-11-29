@@ -151,7 +151,10 @@ public class WordSearchModule : MonoBehaviour
             _chartWords[_chartLetters.IndexOf(_field[_w - 1]) + 7][bottomHalf ? 1 : 0],
             _chartWords[_chartLetters.IndexOf(_field[_w * (_h - 1)]) + 1][bottomHalf ? 1 : 0],
             _chartWords[_chartLetters.IndexOf(_field[_w * _h - 1])][bottomHalf ? 1 : 0]
-        ).Distinct().ToList();
+        ).Where(x => !string.IsNullOrEmpty(x)).Distinct().ToList();
+
+        if (wrongWords.Count == 0)
+            goto tryAgain;
 
         var correctIndex = Rnd.Range(0, wrongWords.Count);
         _solution = wrongWords[correctIndex];
@@ -241,6 +244,8 @@ public class WordSearchModule : MonoBehaviour
 
     private bool TryPlaceWord(string word, int i, int x, int y, WordDirection dir)
     {
+        if (string.IsNullOrEmpty(word))
+            return false;
         switch (dir)
         {
             case WordDirection.Down:
